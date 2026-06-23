@@ -15,6 +15,10 @@ class DataValidation:
 
         data = pd.read_csv(self.config.input_data_file, sep=";")
 
+        logger.info(
+            f"Dataset shape: {data.shape}"
+        )
+
         validation_status = True
 
         for col, expected_dtype in self.config.all_schema.items():
