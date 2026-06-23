@@ -2,9 +2,13 @@ from wineQPredictor import logger
 from wineQPredictor.pipeline.stage_01_data_ingestion import (
     DataIngestionTrainingPipeline,
 )
+from wineQPredictor.pipeline.stage_02_data_validation import (
+    DataValidationTrainingPipeline,
+)
 
 stages = [
     ("Data Ingestion", DataIngestionTrainingPipeline),
+    ("Data Validation", DataValidationTrainingPipeline),
 ]
 
 for stage_name, pipeline_cls in stages:
@@ -20,4 +24,4 @@ for stage_name, pipeline_cls in stages:
 
     except Exception as e:
         logger.exception(e)
-        raise e
+        raise
