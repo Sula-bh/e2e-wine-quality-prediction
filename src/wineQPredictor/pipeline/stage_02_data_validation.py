@@ -3,7 +3,7 @@ from wineQPredictor.components.data_validation import DataValidation
 
 class DataValidationTrainingPipeline:
     def __init__(self, config_manager):
-        self.config_manager = config_manager
+        self.config = config_manager
 
     def main(self):
         data_validation_config = self.config.get_data_validation_config()
