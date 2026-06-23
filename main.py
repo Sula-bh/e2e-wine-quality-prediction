@@ -12,12 +12,16 @@ from wineQPredictor.pipeline.stage_03_data_transformation import (
 from wineQPredictor.pipeline.stage_04_model_trainer import (
     ModelTrainerTrainingPipeline,
 )
+from wineQPredictor.pipeline.stage_05_model_evaluation import (
+    ModelEvaluationTrainingPipeline,
+)
 
 stages = [
     ("Data Ingestion", DataIngestionTrainingPipeline),
     ("Data Validation", DataValidationTrainingPipeline),
     ("Data Transformation", DataTransformationTrainingPipeline),
     ("Model Trainer", ModelTrainerTrainingPipeline),
+    ("Model Evaluation", ModelEvaluationTrainingPipeline),
 ]
 
 config_manager = ConfigurationManager()
