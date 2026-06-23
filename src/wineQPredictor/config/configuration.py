@@ -9,6 +9,7 @@ from wineQPredictor.entity.config_entity import (
     DataIngestionConfig,
     DataTransformationConfig,
     DataValidationConfig,
+    ModelEvaluationConfig,
     ModelTrainerConfig,
 )
 from wineQPredictor.utils.common import create_directories, read_yaml
@@ -84,7 +85,21 @@ class ConfigurationManager:
             model_type=config["model_type"],
             params=self.params[config["model_type"]],
             target_column=self.schema["TARGET_COLUMN"]["name"],
-            
         )
 
         return model_trainer_config
+    
+    def get_model_evaluation_config(self) -> ModelEvaluationConfig:
+        config = self.config["model_evaluation"]
+
+        create_directories([config["root_dir"]])
+
+        model_evaluation_config = ModelEvaluationConfig(
+            root_dir=Path(config["root_dir"]),
+            test_data_path=Path(config["test_data_path"]),
+            model_path=Path(config["model_path"]),
+            metrics_file_path=Path(config["metrics_file_path"]),
+            target_column=self.schema["TARGET_COLUMN"]["name"],
+        )
+
+        return model_evaluation_config
