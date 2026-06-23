@@ -80,7 +80,6 @@ class ConfigurationManager:
         model_trainer_config = ModelTrainerConfig(
             root_dir=Path(config["root_dir"]),
             train_data_path=Path(config["train_data_path"]),
-            test_data_path=Path(config["test_data_path"]),
             model_path=Path(config["model_path"]),
             model_type=config["model_type"],
             params=self.params[config["model_type"]],
