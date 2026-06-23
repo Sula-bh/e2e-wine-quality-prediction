@@ -8,8 +8,6 @@ class DataIngestionTrainingPipeline:
         pass
 
     def main(self):
-        logger.info(">>>>>> Data Ingestion Stage Started <<<<<<")
-
         config = ConfigurationManager()
 
         data_ingestion_config = config.get_data_ingestion_config()
@@ -18,6 +16,10 @@ class DataIngestionTrainingPipeline:
             config=data_ingestion_config
         )
 
+        logger.info(
+            f"Downloading dataset from: {data_ingestion_config.source_URL}"
+        )
+
         data_ingestion.download_file()
 
-        logger.info(">>>>>> Data Ingestion Stage Completed <<<<<<")
+        logger.info("Dataset downloaded successfully")
