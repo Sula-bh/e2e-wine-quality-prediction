@@ -10,7 +10,7 @@ class DataTransformation:
     def __init__(self, config: DataTransformationConfig):
         self.config = config
 
-    def train_test_split(self):
+    def train_test_split(self) -> tuple[pd.DataFrame, pd.DataFrame]:
         data = pd.read_csv(self.config.data_path)
 
         train, test = train_test_split(
@@ -27,7 +27,7 @@ class DataTransformation:
 
         return train, test
 
-    def log_transform(self, train, test):
+    def log_transform(self, train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         log_cols = self.config.log_transform_columns
 
         logger.info(
@@ -45,7 +45,7 @@ class DataTransformation:
 
         return train_log, test_log
 
-    def save_train_test(self, train, test):
+    def save_train_test(self, train: pd.DataFrame, test: pd.DataFrame) -> None:
         train.to_csv(
             self.config.train_data_path,
             index=False
