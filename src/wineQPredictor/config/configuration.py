@@ -7,6 +7,7 @@ from wineQPredictor.constants import (
 )
 from wineQPredictor.entity.config_entity import (
     DataIngestionConfig,
+    DataTransformationConfig,
     DataValidationConfig,
 )
 from wineQPredictor.utils.common import create_directories, read_yaml
@@ -53,3 +54,19 @@ class ConfigurationManager:
         )
 
         return data_validation_config
+    
+    def get_data_transformation_config(self) -> DataTransformationConfig:
+        config = self.config["data_transformation"]
+
+        create_directories([config["root_dir"]])
+
+        data_transformation_config = DataTransformationConfig(
+            root_dir=Path(config["root_dir"]),
+            data_path=Path(config["data_path"]),
+            train_data_path=Path(config["train_data_path"]),
+            test_data_path=Path(config["test_data_path"]),
+            target_column=self.schema["TARGET_COLUMN"]["name"],
+            log_transform_columns=config["log_transform_columns"],
+        )
+
+        return data_transformation_config
