@@ -13,7 +13,7 @@ class DataValidation:
             f"Reading dataset from: {self.config.input_data_file}"
         )
 
-        data = pd.read_csv(self.config.input_data_file)
+        data = pd.read_csv(self.config.input_data_file, sep=";")
 
         validation_status = True
 

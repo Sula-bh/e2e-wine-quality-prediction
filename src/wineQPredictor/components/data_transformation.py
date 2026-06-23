@@ -11,7 +11,7 @@ class DataTransformation:
         self.config = config
 
     def train_test_split(self) -> tuple[pd.DataFrame, pd.DataFrame]:
-        data = pd.read_csv(self.config.data_path)
+        data = pd.read_csv(self.config.data_path, sep=";")
 
         train, test = train_test_split(
             data,
