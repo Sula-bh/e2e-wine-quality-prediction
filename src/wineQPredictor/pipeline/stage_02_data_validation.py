@@ -19,4 +19,7 @@ class DataValidationTrainingPipeline:
             data_validation.validate_all_columns()
         )
 
+        if not validation_status:
+            raise ValueError("Data validation failed")
+
         return validation_status

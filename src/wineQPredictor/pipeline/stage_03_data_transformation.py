@@ -8,15 +8,7 @@ class DataTransformationTrainingPipeline:
 
     def main(self):
         config = ConfigurationManager()
-        data_validation_config = config.get_data_validation_config()
         
-        with open(data_validation_config.status_file, "r") as f:
-            status = f.read().split(":")[-1].strip()
-
-
-        if status != "True":
-            raise ValueError("Data schema validation failed")
-
         data_transformation_config = config.get_data_transformation_config()
 
         data_transformation = DataTransformation(config=data_transformation_config)
