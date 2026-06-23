@@ -1,4 +1,3 @@
-from wineQPredictor import logger
 from wineQPredictor.components.data_ingestion import DataIngestion
 from wineQPredictor.config.configuration import ConfigurationManager
 
@@ -16,10 +15,4 @@ class DataIngestionTrainingPipeline:
             config=data_ingestion_config
         )
 
-        logger.info(
-            f"Downloading dataset from: {data_ingestion_config.source_URL}"
-        )
-
         data_ingestion.download_file()
-
-        logger.info("Dataset downloaded successfully")

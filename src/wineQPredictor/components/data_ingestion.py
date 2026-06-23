@@ -11,6 +11,9 @@ class DataIngestion:
 
     def download_file(self):
         if not self.config.local_data_file.exists():
+            logger.info(
+                f"Downloading dataset from: {self.config.source_URL}"
+            )
 
             filename, headers = request.urlretrieve(
                 url=self.config.source_URL,
