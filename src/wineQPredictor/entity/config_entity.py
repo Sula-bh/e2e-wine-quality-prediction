@@ -7,3 +7,10 @@ class DataIngestionConfig:
     root_dir: Path
     source_URL: str
     local_data_file: Path
+
+@dataclass(frozen=True)
+class DataValidationConfig:
+    root_dir: Path
+    input_data_file: Path
+    status_file: Path
+    all_schema: dict
