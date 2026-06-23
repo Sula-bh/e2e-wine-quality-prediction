@@ -1,16 +1,16 @@
-import joblib
 import pandas as pd
 from xgboost import XGBRegressor
 
 from wineQPredictor import logger
 from wineQPredictor.entity.config_entity import ModelTrainerConfig
+from wineQPredictor.utils.common import save_bin
 
 
 class ModelTrainer:
     def __init__(self, config: ModelTrainerConfig):
         self.config = config
 
-    def train_model(self):
+    def load_data(self) -> tuple[pd.DataFrame, pd.Series]:
         logger.info(f"Loading training data from: {self.config.train_data_path}")
 
         train_data = pd.read_csv(self.config.train_data_path)
@@ -21,6 +21,11 @@ class ModelTrainer:
 
         train_y = train_data[self.config.target_column]
 
+        logger.info("Data loaded successfully")
+
+        return train_x, train_y
+
+    def train_model(self, train_x:pd.DataFrame, train_y: pd.Series):
         logger.info(f"Initializing XGBRegressor with parameters: {self.config.params}")
 
         model = XGBRegressor(
@@ -32,8 +37,14 @@ class ModelTrainer:
 
         model.fit(train_x, train_y)
 
+        logger.info("Model training completed")
+
+        return model
+
+        
+    def save_model(self, model):
         logger.info(f"Saving model to: {self.config.model_path}")
 
-        joblib.dump(model, self.config.model_path)
+        save_bin(model, self.config.model_path)
 
-        logger.info("Model training completed successfully")
+        logger.info("Model saved successfully")

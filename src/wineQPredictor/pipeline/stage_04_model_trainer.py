@@ -10,4 +10,8 @@ class ModelTrainerTrainingPipeline:
 
         model_trainer = ModelTrainer(config=model_trainer_config)
 
-        model_trainer.train_model()
+        train_x, train_y = model_trainer.load_data()
+
+        model = model_trainer.train_model(train_x, train_y)
+
+        model_trainer.save_model(model)
