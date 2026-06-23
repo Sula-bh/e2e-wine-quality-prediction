@@ -1,15 +1,12 @@
 from wineQPredictor.components.data_transformation import DataTransformation
-from wineQPredictor.config.configuration import ConfigurationManager
 
 
 class DataTransformationTrainingPipeline:
-    def __init__(self):
-        pass
+    def __init__(self, config_manager):
+        self.config = config_manager
 
     def main(self):
-        config = ConfigurationManager()
-        
-        data_transformation_config = config.get_data_transformation_config()
+        data_transformation_config = self.config.get_data_transformation_config()
 
         data_transformation = DataTransformation(config=data_transformation_config)
 

@@ -1,15 +1,12 @@
 from wineQPredictor.components.data_validation import DataValidation
-from wineQPredictor.config.configuration import ConfigurationManager
 
 
 class DataValidationTrainingPipeline:
-    def __init__(self):
-        pass
+    def __init__(self, config_manager):
+        self.config_manager = config_manager
 
     def main(self):
-        config = ConfigurationManager()
-
-        data_validation_config = config.get_data_validation_config()
+        data_validation_config = self.config.get_data_validation_config()
 
         data_validation = DataValidation(
             config=data_validation_config
