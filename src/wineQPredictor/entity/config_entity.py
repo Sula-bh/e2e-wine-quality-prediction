@@ -31,5 +31,6 @@ class ModelTrainerConfig:
     train_data_path: Path
     test_data_path: Path
     model_path: Path
+    model_type: str
     params: dict[str, Any]
     target_column: str
