@@ -75,38 +75,6 @@ class DataTransformation:
 
         return preprocessor
 
-    def transform_data(
-        self,
-        preprocessor: ColumnTransformer,
-        train: pd.DataFrame,
-        test: pd.DataFrame,
-    ) -> tuple[pd.DataFrame, pd.DataFrame]:
-
-        logger.info("Transforming training and test data")
-
-        train_x = train.drop(columns=[self.config.target_column])
-
-        train_y = train[self.config.target_column]
-
-        test_x = test.drop(columns=[self.config.target_column])
-
-        test_y = test[self.config.target_column]
-
-        train_x_transformed = preprocessor.transform(train_x)
-
-        test_x_transformed = preprocessor.transform(test_x)
-
-        train_x_transformed[self.config.target_column] = train_y.values
-
-        test_x_transformed[self.config.target_column] = test_y.values
-
-        logger.info("Data transformation completed")
-
-        return (
-            train_x_transformed,
-            test_x_transformed,
-        )
-
     def save_train_test(
         self,
         train: pd.DataFrame,
