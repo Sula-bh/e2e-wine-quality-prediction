@@ -10,9 +10,11 @@ class DataTransformationTrainingPipeline:
 
         data_transformation = DataTransformation(config=data_transformation_config)
 
-        train, test = data_transformation.train_test_split()
+        train, test = data_transformation.split_data()
 
-        train_log, test_log = data_transformation.log_transform(train, test)
+        preprocessor = data_transformation.create_preprocessor()
 
-        data_transformation.save_train_test(train_log, test_log)
+        data_transformation.fit_preprocessor(preprocessor, train)
+
+        data_transformation.save_train_test(train, test)
         
