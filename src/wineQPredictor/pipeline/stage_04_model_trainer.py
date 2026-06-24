@@ -12,6 +12,10 @@ class ModelTrainerTrainingPipeline:
 
         train_x, train_y = model_trainer.load_data()
 
-        model = model_trainer.train_model(train_x, train_y)
+        preprocessor = model_trainer.load_preprocessor()
 
-        model_trainer.save_model(model)
+        pipeline = model_trainer.create_pipeline(preprocessor)
+
+        trained_pipeline = model_trainer.train_pipeline(pipeline, train_x, train_y)
+        
+        model_trainer.save_pipeline(trained_pipeline)
