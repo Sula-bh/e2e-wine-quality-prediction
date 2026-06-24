@@ -36,7 +36,7 @@ class ModelTrainer:
         return train_x, train_y
 
     def create_pipeline(self, preprocessor) -> Pipeline:
-        logger.info("Creating inference pipeline")
+        logger.info("Creating training pipeline")
 
         logger.info(f"Initializing XGBRegressor with parameters: {self.config.params}")
 
