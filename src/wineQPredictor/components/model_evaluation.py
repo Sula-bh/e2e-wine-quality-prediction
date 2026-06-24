@@ -19,16 +19,16 @@ class ModelEvaluation:
 
         logger.info(f"Test data shape: {test_data.shape}")
 
-        logger.info(f"Loading model from: {self.config.model_path}")
+        logger.info(f"Loading pipeline from: {self.config.model_path}")
 
-        model = load_bin(self.config.model_path)
+        pipeline = load_bin(self.config.model_path)
 
         X_test = test_data.drop(columns=[self.config.target_column])
         y_test = test_data[self.config.target_column]
 
         logger.info("Generating predictions")
         
-        y_pred = model.predict(X_test)
+        y_pred = pipeline.predict(X_test)
 
         logger.info("Predictions generated successfully")
 
