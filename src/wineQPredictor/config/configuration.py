@@ -11,6 +11,7 @@ from wineQPredictor.entity.config_entity import (
     DataValidationConfig,
     ModelEvaluationConfig,
     ModelTrainerConfig,
+    PredictionConfig,
 )
 from wineQPredictor.utils.common import create_directories, read_yaml
 
@@ -107,3 +108,10 @@ class ConfigurationManager:
         )
 
         return model_evaluation_config
+    
+    def get_prediction_config(self) -> PredictionConfig:
+        return PredictionConfig(
+            model_path=Path(
+                self.config["model_trainer"]["model_path"]
+            )
+        )
