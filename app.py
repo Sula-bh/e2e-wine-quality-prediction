@@ -3,6 +3,7 @@ import os
 import pandas as pd
 from flask import Flask, render_template, request
 
+from wineQPredictor import logger
 from wineQPredictor.config.configuration import ConfigurationManager
 from wineQPredictor.pipeline.prediction import PredictionPipeline
 
@@ -73,13 +74,17 @@ def index():
                 ],
             )
 
-            predict = predictor.predict(data)
+            prediction = predictor.predict(data)
 
-            return render_template("results.html", prediction=str(predict))
+            return render_template("results.html", prediction=round(float(prediction[0]), 2))
 
         except Exception as e:
-            print("The Exception message is: ", e)
-            return "something is wrong"
+            logger.exception(e)
+
+            return render_template(
+                "results.html",
+                prediction="Prediction Failed"
+            )
 
     else:
         return render_template("index.html")
