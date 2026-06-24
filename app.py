@@ -1,6 +1,6 @@
 import os
 
-import numpy as np
+import pandas as pd
 from flask import Flask, render_template, request
 
 from wineQPredictor.config.configuration import ConfigurationManager
@@ -42,20 +42,36 @@ def index():
             sulphates = float(request.form["sulphates"])
             alcohol = float(request.form["alcohol"])
 
-            data = [
-                fixed_acidity,
-                volatile_acidity,
-                citric_acid,
-                residual_sugar,
-                chlorides,
-                free_sulfur_dioxide,
-                total_sulfur_dioxide,
-                density,
-                pH,
-                sulphates,
-                alcohol,
-            ]
-            data = np.array(data).reshape(1, 11)
+            data = pd.DataFrame(
+                [
+                    [
+                        fixed_acidity,
+                        volatile_acidity,
+                        citric_acid,
+                        residual_sugar,
+                        chlorides,
+                        free_sulfur_dioxide,
+                        total_sulfur_dioxide,
+                        density,
+                        pH,
+                        sulphates,
+                        alcohol,
+                    ]
+                ],
+                columns=[
+                    "fixed acidity",
+                    "volatile acidity",
+                    "citric acid",
+                    "residual sugar",
+                    "chlorides",
+                    "free sulfur dioxide",
+                    "total sulfur dioxide",
+                    "density",
+                    "pH",
+                    "sulphates",
+                    "alcohol",
+                ],
+            )
 
             predict = predictor.predict(data)
 
