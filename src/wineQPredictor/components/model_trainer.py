@@ -35,32 +35,38 @@ class ModelTrainer:
 
         return train_x, train_y
 
-    def train_model(self, train_x: pd.DataFrame, train_y: pd.Series):
+    def create_pipeline(self, preprocessor) -> Pipeline:
+        logger.info("Creating inference pipeline")
+
         logger.info(f"Initializing XGBRegressor with parameters: {self.config.params}")
 
         model = XGBRegressor(random_state=42, **self.config.params)
 
-        logger.info("Training model")
-
-        model.fit(train_x, train_y)
-
-        logger.info("Model training completed")
-
-        return model
-
-    def create_pipeline(self, preprocessor, model):
-        logger.info("Creating inference pipeline")
-
-        final_pipeline = Pipeline(
+        pipeline = Pipeline(
             [
                 ("preprocessor", preprocessor),
                 ("model", model),
             ]
         )
 
-        return final_pipeline
+        return pipeline
 
-    def save_model(self, pipeline: Pipeline):
+    def train_pipeline(
+        self, pipeline: Pipeline, train_x: pd.DataFrame, train_y: pd.Series
+    ) -> Pipeline:
+
+        logger.info("Training pipeline")
+
+        pipeline.fit(
+            train_x,
+            train_y,
+        )
+
+        logger.info("Pipeline training completed")
+
+        return pipeline
+
+    def save_pipeline(self, pipeline: Pipeline):
         logger.info(f"Saving pipeline to: {self.config.model_path}")
 
         save_bin(pipeline, self.config.model_path)
