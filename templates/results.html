@@ -2,15 +2,11 @@
 block content %}
 
 <div class="card hero-card p-5 text-center">
-  <h1 class="mb-4">Prediction Result</h1>
+  <h2 class="mb-4">Predicted Wine Quality</h2>
 
-  <div class="alert alert-success">
-    <p class="mb-2">Predicted Wine Quality</p>
+  <div class="prediction-score">{{ prediction }}</div>
 
-    <div class="prediction-score">{{ prediction }}</div>
-  </div>
-
-  <a href="/" class="btn btn-secondary"> Predict Another Sample </a>
+  <a href="/" class="btn btn-secondary mt-4"> Predict Another Sample </a>
 </div>
 
 {% endblock %}
