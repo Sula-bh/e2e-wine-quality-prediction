@@ -1,0 +1,34 @@
+body {
+  background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hero-card {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-3px);
+}
+
+.form-control {
+  border-radius: 10px;
+}
+
+.btn-primary {
+  border-radius: 10px;
+  padding: 12px 24px;
+}
+
+.prediction-score {
+  font-size: 3rem;
+  font-weight: 700;
+}
