@@ -2,9 +2,9 @@
 %} {% block content %}
 
 <div class="card hero-card p-5 mb-4">
-  <h1 class="display-5">Wine Quality Prediction</h1>
+  <h1 class="display-4 fw-bold">Wine Quality Predictor</h1>
 
-  <p class="lead text-muted">
+  <p class="text-muted fs-5">
     Predict red wine quality using physicochemical properties.
   </p>
 </div>
@@ -12,6 +12,8 @@
 <div class="card hero-card p-4">
   <form action="/predict" method="POST">
     <div class="row">
+      <h4 class="mb-3">Acidity Properties</h4>
+
       <div class="col-md-6 mb-3">
         <label class="form-label"> Fixed Acidity </label>
 
@@ -48,6 +50,8 @@
         />
       </div>
 
+      <h4 class="mt-4 mb-3">Chemical Properties</h4>
+
       <div class="col-md-6 mb-3">
         <label class="form-label"> Residual Sugar </label>
 
@@ -67,30 +71,6 @@
           type="number"
           step="any"
           name="chlorides"
-          class="form-control"
-          required
-        />
-      </div>
-
-      <div class="col-md-6 mb-3">
-        <label class="form-label"> Free Sulfur Dioxide </label>
-
-        <input
-          type="number"
-          step="any"
-          name="free_sulfur_dioxide"
-          class="form-control"
-          required
-        />
-      </div>
-
-      <div class="col-md-6 mb-3">
-        <label class="form-label"> Total Sulfur Dioxide </label>
-
-        <input
-          type="number"
-          step="any"
-          name="total_sulfur_dioxide"
           class="form-control"
           required
         />
@@ -121,24 +101,50 @@
       </div>
 
       <div class="col-md-6 mb-3">
-        <label class="form-label"> Sulphates </label>
-
-        <input
-          type="number"
-          step="any"
-          name="sulphates"
-          class="form-control"
-          required
-        />
-      </div>
-
-      <div class="col-md-6 mb-3">
         <label class="form-label"> Alcohol </label>
 
         <input
           type="number"
           step="any"
           name="alcohol"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <h4 class="mt-4 mb-3">Sulfur & Sulphates</h4>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Free Sulfur Dioxide </label>
+
+        <input
+          type="number"
+          step="any"
+          name="free_sulfur_dioxide"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Total Sulfur Dioxide </label>
+
+        <input
+          type="number"
+          step="any"
+          name="total_sulfur_dioxide"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Sulphates </label>
+
+        <input
+          type="number"
+          step="any"
+          name="sulphates"
           class="form-control"
           required
         />
