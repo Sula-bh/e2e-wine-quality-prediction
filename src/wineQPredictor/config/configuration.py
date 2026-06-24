@@ -67,6 +67,7 @@ class ConfigurationManager:
             data_path=Path(config["data_path"]),
             train_data_path=Path(config["train_data_path"]),
             test_data_path=Path(config["test_data_path"]),
+            preprocessor_path=Path(config["preprocessor_path"]),
             target_column=self.schema["TARGET_COLUMN"]["name"],
             log_transform_columns=config["log_transform_columns"],
         )

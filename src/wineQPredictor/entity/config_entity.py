@@ -22,6 +22,7 @@ class DataTransformationConfig:
     data_path: Path
     train_data_path: Path
     test_data_path: Path
+    preprocessor_path: Path
     target_column: str
     log_transform_columns: list[str]
 
