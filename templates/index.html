@@ -1,0 +1,154 @@
+{% extends "base.html" %} {% block title %} Wine Quality Predictor {% endblock
+%} {% block content %}
+
+<div class="card hero-card p-5 mb-4">
+  <h1 class="display-5">Wine Quality Prediction</h1>
+
+  <p class="lead text-muted">
+    Predict red wine quality using physicochemical properties.
+  </p>
+</div>
+
+<div class="card hero-card p-4">
+  <form action="/predict" method="POST">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Fixed Acidity </label>
+
+        <input
+          type="number"
+          step="any"
+          name="fixed_acidity"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Volatile Acidity </label>
+
+        <input
+          type="number"
+          step="any"
+          name="volatile_acidity"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Citric Acid </label>
+
+        <input
+          type="number"
+          step="any"
+          name="citric_acid"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Residual Sugar </label>
+
+        <input
+          type="number"
+          step="any"
+          name="residual_sugar"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Chlorides </label>
+
+        <input
+          type="number"
+          step="any"
+          name="chlorides"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Free Sulfur Dioxide </label>
+
+        <input
+          type="number"
+          step="any"
+          name="free_sulfur_dioxide"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Total Sulfur Dioxide </label>
+
+        <input
+          type="number"
+          step="any"
+          name="total_sulfur_dioxide"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Density </label>
+
+        <input
+          type="number"
+          step="any"
+          name="density"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> pH </label>
+
+        <input
+          type="number"
+          step="any"
+          name="pH"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Sulphates </label>
+
+        <input
+          type="number"
+          step="any"
+          name="sulphates"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label"> Alcohol </label>
+
+        <input
+          type="number"
+          step="any"
+          name="alcohol"
+          class="form-control"
+          required
+        />
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-lg mt-3" type="submit">
+      Predict Quality
+    </button>
+  </form>
+</div>
+
+{% endblock %}
