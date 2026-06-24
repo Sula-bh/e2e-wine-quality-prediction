@@ -43,3 +43,7 @@ class ModelEvaluationConfig:
     model_path: Path
     metrics_file_path: Path
     target_column: str
+
+@dataclass(frozen=True)
+class PredictionConfig:
+    model_path: Path
